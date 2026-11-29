@@ -27,7 +27,7 @@ A new point of view to launchers?
 
 ## Features
 
-- **Automatically** scans system once in a while, local, and Flatpak `.desktop` files using a Python backend.
+- **Periodically** scans system, local, and Flatpak `.desktop` files using a Python backend.
 - **Pinned** applications stay at the top, followed by recently used apps, and then alphabetical order.
 - **Filter** applications by name or executable command in real-time.
 - Full **keyboard** support (Arrow keys to navigate, `Enter` to launch, `Tab` to autocomplete, `Esc` to close).
