@@ -1,5 +1,4 @@
-# qs-drawer
-[![Latest Release](https://img.shields.io/github/v/release/nsrbzkrt/qs-drawer?include_prereleases&style=flat-square&color=blue)](https://github.com/nsrbzkrt/qs-drawer/releases)
+# qs-drawer [![Latest Release](https://img.shields.io/github/v/release/nsrbzkrt/qs-drawer?include_prereleases&style=flat-square&color=blue)](https://github.com/nsrbzkrt/qs-drawer/releases)
 
 A new point of view to launchers.A new point of view to launchers?
 
