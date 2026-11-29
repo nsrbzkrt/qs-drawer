@@ -9,9 +9,30 @@ Scope {
 
     property bool expanded: false
     property var allApps: []
+    
+    // pinned pals, uncomment (if uncommented, i change this part alot) and replace with real app names to get it wooorrkiiinngg
+    property var pinnedApps: ["appname","worldpeace","warisbad"]
+    
+    // brain
+    property var recentApps: ({})
 
     ListModel {
         id: filteredModel
+    }
+
+    // this part reads the usage json, showing most used apps at the top rows. destroy this part if you dont want it :(
+    FileView {
+        id: usageFile
+        path: Quickshell.env("HOME") + "/.cache/quickshell-launcher-usage.json"
+        watchChanges: true
+        onTextChanged: {
+            try { root.recentApps = JSON.parse(text) } catch(e) { root.recentApps = {} }
+        }
+    }
+
+    // updates the file at the top. if youre deleting that one, delete this too D:
+    Process {
+        id: usageSaveProc
     }
 
     function nameColor(str) {
@@ -94,19 +115,48 @@ print(json.dumps(apps))
 
     function refreshModel() {
         let query = (searchInput ? searchInput.text : "").toLowerCase()
-        filteredModel.clear()
+        let result = []
         for (let i = 0; i < allApps.length; i++) {
             let item = allApps[i]
             if (!query
                 || item.name.toLowerCase().indexOf(query) !== -1
                 || (item.exec && item.exec.toLowerCase().indexOf(query) !== -1)) {
-                filteredModel.append(item)
+                result.push(item)
             }
+        }
+
+        // sorting order - pinneds (if true) -> recents (if true) -> abc-xyz
+        result.sort((a, b) => {
+            let aPinned = root.pinnedApps.indexOf(a.name);
+            let bPinned = root.pinnedApps.indexOf(b.name);
+
+            if (aPinned !== -1 && bPinned !== -1) return aPinned - bPinned; // if both do wtv!?
+            if (aPinned !== -1) return -1; // if a, a is before
+            if (bPinned !== -1) return 1;  // if b, b is before what a surprise
+
+            let aRecent = root.recentApps[a.name] || 0;
+            let bRecent = root.recentApps[b.name] || 0;
+            if (aRecent !== bRecent) return bRecent - aRecent; // brings mostly used upfront
+
+            return a.name.localeCompare(b.name); // aaand the rest is in alphabetic order
+        });
+
+        filteredModel.clear()
+        for (let i = 0; i < result.length; i++) {
+            filteredModel.append(result[i])
         }
     }
 
-    function launch(cmd) {
+    function launch(cmd, appName) {
         if (!cmd) return
+        
+        // recently used, destroy this if you basically dont want that
+        root.recentApps[appName] = (root.recentApps[appName] || 0) + 1
+        let jsonStr = JSON.stringify(root.recentApps).replace(/'/g, "'\\''")
+        let home = Quickshell.env("HOME")
+        usageSaveProc.command = ["sh", "-c", `echo '${jsonStr}' > '${home}/.cache/quickshell-launcher-usage.json'`]
+        usageSaveProc.running = true
+
         Quickshell.execDetached(["sh", "-c", cmd])
         root.expanded = false
         if (searchInput) searchInput.text = ""
@@ -119,7 +169,8 @@ print(json.dumps(apps))
         anchors.left: true
         anchors.right: true
 
-        implicitHeight: expanded ? 450 : 15
+        // for smol touchscreens, dont touch this
+        implicitHeight: expanded ? Math.min(450, screen.height * 0.72) : 15
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.keyboardFocus: root.expanded ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -152,6 +203,17 @@ print(json.dumps(apps))
                     hoverEnabled: !root.expanded
                     onEntered: { if (!root.expanded) root.expanded = true }
                     onClicked: { if (!root.expanded) root.expanded = true }
+                }
+
+                // for touchscreens, bcuz 7pixels is hard to hit, we give it an invisible hit area
+                MouseArea {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: -16
+                    width: Math.max(parent.width, 60)
+                    height: 40
+                    enabled: !root.expanded
+                    onClicked: root.expanded = true
                 }
 
                 MouseArea {
@@ -214,7 +276,8 @@ print(json.dumps(apps))
                                             event.accepted = true
                                         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                                             if (appGrid.currentIndex >= 0 && appGrid.currentIndex < filteredModel.count) {
-                                                root.launch(filteredModel.get(appGrid.currentIndex).exec)
+                                                let app = filteredModel.get(appGrid.currentIndex)
+                                                root.launch(app.exec, app.name)
                                             }
                                             event.accepted = true
                                         } else if (event.key === Qt.Key_Tab) {
@@ -239,7 +302,7 @@ print(json.dumps(apps))
                                     }
 
                                     Text {
-                                        text: "Search apps..."
+                                        text: "Search..."
                                         color: "#555555"
                                         font.pixelSize: 13
                                         anchors.verticalCenter: parent.verticalCenter
@@ -304,6 +367,10 @@ print(json.dumps(apps))
                                 model: filteredModel
                                 onCountChanged: if (currentIndex >= count) currentIndex = 0
 
+                                // for easier use on touch screens, comment if you wantt o
+                                flickDeceleration: 1500
+                                boundsBehavior: Flickable.StopAtBounds
+
                                 delegate: Item {
                                     width: appGrid.cellWidth
                                     height: appGrid.cellHeight
@@ -352,7 +419,12 @@ print(json.dumps(apps))
                                                 id: iconMouse
                                                 anchors.fill: parent
                                                 hoverEnabled: true
-                                                onClicked: root.launch(model.exec)
+                                                onClicked: root.launch(model.exec, model.name)
+                                                
+                                                // for touchscreens, comment thsi part if you wish
+                                                onPressed: iconBox.scale = 0.92
+                                                onReleased: iconBox.scale = 1.0
+                                                onCanceled: iconBox.scale = 1.0
                                             }
                                         }
 
