@@ -31,7 +31,7 @@ A new point of view to launchers?
 - **Pinned** applications stay at the top, followed by recently used apps, and then alphabetical order.
 - **Filter** applications by name or executable command in real-time.
 - Full **keyboard** support (Arrow keys to navigate, `Enter` to launch, `Tab` to autocomplete, `Esc` to close).
-- And for **touchscreens,** expanded hit areas, smooth flick-scrolling, and press-down visual feedback for tablet and touchscreen users (Still working on this part).
+- And for **touchscreens,** expanded hit areas, smooth flick-scrolling, and press-down visual feedback for tablet and touchscreen users (Experimental).
 
 ## Requirements
 
