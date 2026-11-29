@@ -50,6 +50,43 @@ or if youre a hyprland user like me, type "hyprctl clients" on your terminal whi
 
 Recently used applications are automatically tracked and saved in ~/.cache/quickshell-launcher-usage.json.
 
-Wow, thanks for reading all this, hope you like it! If you have any suggestions, reach me via my links:
+## Installation and Setup :D
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/nsrbzkrt/qs-drawer.git
+```
+
+2. Copy the launcher folder to your Quickshell configuration directory:
+
+```bash
+cp -r qs-drawer/qs-drawer ~/.config/quickshell/
+```
+
+3. Run it from the terminal to test:
+
+```bash
+qs -c ~/.config/quickshell/qs-drawer
+```
+
+## Autostart
+To run qs-drawer automatically on startup, you can add the following command to your compositor's config (e.g., Hyprland's exec-once):
+
+```bash
+exec-once = qs -c ~/.config/quickshell/qs-drawer
+```
+
+## Quick Setup (All-in-one)
+If you want to clone, copy, and run it in one go:
+
+```
+git clone https://github.com/nsrbzkrt/qs-drawer.git
+cp -r qs-drawer/qs-drawer ~/.config/quickshell/
+qs -c ~/.config/quickshell/qs-drawer
+```
+(but you still need to do the autostart part manually)
+
+wow.. thanks for reading all this, hope you like it! If you have any suggestions, reach me via my links:
 
 https://nsrbzkrt.dev/contact
