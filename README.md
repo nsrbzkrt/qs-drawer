@@ -1,5 +1,7 @@
-# qs-drawer v0.6
-A new point of view to launchers?
+# qs-drawer
+[![Latest Release](https://img.shields.io/github/v/release/nsrbzkrt/qs-drawer?style=flat-square&color=blue)](https://github.com/nsrbzkrt/qs-drawer/releases)
+
+A new point of view to launchers.A new point of view to launchers?
 
 `qs-drawer` is a sleek, touch-friendly, and dynamic application launcher built for [Quickshell](https://github.com/quickshell-mirror/quickshell). It sits discreetly at the bottom of your screen as an indicator bar and expands into a full application grid on hover or tap. I did this mainly for smaller screens like Notebook's to mimick even smaller screens like iPad's, because i like the lil bar.
 
