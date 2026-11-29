@@ -39,7 +39,7 @@ A new point of view to launchers.A new point of view to launchers?
 - [Quickshell](https://github.com/quickshell-mirror/quickshell)
 - `python3`
 
-## Configuration
+## Configuration & More
 
 To pin your favorite apps, open the QML file and edit the `pinnedApps` array (14th row). Make sure the names exactly match the names shown in the launcher.
 
@@ -51,4 +51,5 @@ or if youre a hyprland user like me, type "hyprctl clients" on your terminal whi
 Recently used applications are automatically tracked and saved in ~/.cache/quickshell-launcher-usage.json.
 
 Wow, thanks for reading all this, hope you like it! If you have any suggestions, reach me via my links:
-https://nsrbzkrt.dev/contact/
+
+https://nsrbzkrt.dev/contact
