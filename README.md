@@ -6,7 +6,7 @@ A new point of view to launchers?
 ## Previews
 
 ![Indicator Bar](readmepreview/preview-bar.jpg)
-*When idle, its just a small bar at the bottom of the screen, only needs one popcorn.
+*When idle, its just a small bar at the bottom of the screen, only needs one popcorn.*
 
 ![Launcher Opened](readmepreview/preview-drawer.jpg)
 *The expanded application grid with smart sorting features.*
