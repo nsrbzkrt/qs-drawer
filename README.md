@@ -36,7 +36,7 @@ A new point of view to launchers.A new point of view to launchers?
 
 ## Requirements
 
-- [Quickshell](https://github.com/quickshell-mirror/quickshell)
+- [Quickshell](https://github.com/quickshell-mirror/quickshell) (git version is recommended)
 - `python3`
 
 ## Configuration & More
