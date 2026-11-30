@@ -179,7 +179,7 @@ print(json.dumps(apps))
             anchors.fill: parent
 
             Rectangle {
-                id: cubuk
+                id: bar
 
                 width: root.expanded ? 620 : 200
                 height: root.expanded ? 430 : 7
