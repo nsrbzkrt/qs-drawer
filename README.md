@@ -48,7 +48,7 @@ To pin your favorite apps, open the QML file and edit the `pinnedApps` array (14
 ```
 or if youre a hyprland user like me, type "hyprctl clients" on your terminal while the app you want to pin is opened in an active window and check its full or class name :D
 
-Recently used applications are automatically tracked and saved in ~/.cache/quickshell-launcher-usage.json.
+Recently used applications are automatically tracked and saved in `~/.cache/quickshell-launcher-usage.json.`
 
 ## Installation and Setup :D
 
