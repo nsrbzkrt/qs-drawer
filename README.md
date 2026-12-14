@@ -1,22 +1,19 @@
 # qs-drawer [![Latest Release](https://img.shields.io/github/v/release/nsrbzkrt/qs-drawer?include_prereleases&style=flat-square&color=blue)](https://github.com/nsrbzkrt/qs-drawer/releases)
 
-A new point of view to launchers.A new point of view to launchers?
+A new point of view to launchers?
 
-`qs-drawer` is a sleek, touch-friendly, and dynamic application launcher built for [Quickshell](https://github.com/quickshell-mirror/quickshell). It sits discreetly at the bottom of your screen as an indicator bar and expands into a full application grid on hover or tap. I did this mainly for smaller screens like Notebook's to mimick even smaller screens like iPad's, because i like the lil bar.
+`qs-drawer` is a sleek, touch-friendly, application launcher built for [Quickshell](https://github.com/quickshell-mirror/quickshell). It sits discreetly at the bottom of your screen as an indicator bar and expands into a full application grid on hover or tap. I did this mainly for smaller screens like Notebook's to mimick even smaller screens like iPad's, because i like the lil bar.
 
 ## Previews
 
 ![Indicator Bar](readmepreview/preview-bar.jpg)
-*When idle, its just a small bar at the bottom of the screen, only needs one popcorn.*
+When idle, its just a small bar at the bottom of the screen.
 
 ![Launcher Opened](readmepreview/preview-drawer.jpg)
-*The expanded application grid with smart sorting features.*
+The expanded application grid with smart sorting features.
 
 ![Animation](readmepreview/qs-drawer-preview.gif)
-*Interaction and search, tried my best..*
-
-![No Results](readmepreview/preview-notfound.jpg)
-*Clean fallback state when no applications match the query.*
+Interaction and search, tried my best..
 
 ## Usage
 
